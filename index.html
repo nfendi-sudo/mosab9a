@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة التميز - منصة نوفل 2026</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --gold: #c5a022;
+            --white: #ffffff;
+            --gray: #f1f5f9;
+        }
+
+        body {
+            background-color: #0b0f1a;
+            color: var(--white);
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .exam-sheet {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            color: black;
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border: 1px solid #ccc;
+        }
+
+        .header-table {
+            width: 100%;
+            border-bottom: 2px solid black;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .exam-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px 0;
+            border: 2px solid black;
+            display: inline-block;
+            padding: 10px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .info-section {
+            background: var(--gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px dashed #000;
+        }
+
+        .exercise {
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .exercise-title {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .math-box {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            direction: ltr;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 1px solid #ddd;
+        }
+
+        .qcm-grid {
+            margin-top: 15px;
+        }
+
+        .qcm-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fffdf0;
+            border: 1px solid #e6db55;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .opt {
+            border: 1px solid #999;
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .opt:hover { background: #eee; }
+        .selected { background: var(--primary) !important; color: white; border-color: var(--primary); }
+
+        .note {
+            background: #fff5f5;
+            color: #c0392b;
+            padding: 15px;
+            border-right: 5px solid #c0392b;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<div class="exam-sheet">
+    <div class="header-table">
+        <h2>الجمهورية الجزائرية الديمقراطية الشعبية</h2>
+        <h3>منصة نُوفل التعليمية - مسابقة بكالوريا 2026</h3>
+    </div>
+
+    <div class="exam-title">اختبار في مادة الرياضيات</div>
+
+    <div class="info-section">
+        <label><b>الإسم واللقب الكامل:</b></label>
+        <input type="text" id="username" placeholder="اكتب اسمك هنا...">
+        <label style="display:block; margin-top:15px;"><b>إرفاق المنهجية (صور الحل):</b></label>
+        <input type="file" id="files" multiple accept="image/*">
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-title">التمرين الأول: (10 نقاط)</div>
+        <p>نعتبر المتتالية \((u_n)\) المعرفة بـ: \(u_0 = 0\) ومن أجل كل عدد طبيعي \(n\):</p>
+        <div class="math-box">\(u_{n+1} = \frac{3u_n + 1}{u_n + 3}\)</div>
+        <ol>
+            <li>بين بالتراجع أنه من أجل كل عدد طبيعي \(n\): \(0 \leq u_n < 1\).</li>
+            <li>ادرس اتجاه تغير المتتالية \((u_n)\) ثم استنتج أنها متقاربة.</li>
+            <li>نعتبر المتتالية \((v_n)\) المعرفة بـ: \(v_n = \frac{u_n - 1}{u_n + 1}\).
+                <ul>
+                    <li>أثبت أن \((v_n)\) هندسية أساسها \(q = 1/2\).</li>
+                    <li>اكتب \(v_n\) ثم \(u_n\) بدلالة \(n\).</li>
+                    <li>احسب المجموع \(S_n = v_0 + v_1 + \dots + v_n\).</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-title">التمرين الثاني: (08 نقاط) - اختر الإجابة الصحيحة</div>
+        
+        <div class="qcm-grid">
+            <div class="qcm-item">
+                <strong>1) نهاية صعبة (التزايد المقارن):</strong>
+                <div class="math-box">\(\lim_{x \to +\infty} \frac{\ln(x^2 + 1)}{x}\)</div>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 1, 'أ')">أ) \(+\infty\)</div>
+                    <div class="opt" onclick="sel(this, 1, 'ب')">ب) \(0\)</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>2) حل المتراجحة اللوغاريتمية:</strong>
+                <div class="math-box">\(\ln(x+3) + \ln(x+2) \leq \ln(x+11)\)</div>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 2, 'أ')">أ) \(S = ]-3, 1]\)</div>
+                    <div class="opt" onclick="sel(this, 2, 'ب')">ب) \(S = ]-1, 1]\)</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>3) الدالة الأصلية لـ \(f(x) = x e^{x^2}\) التي تنعدم عند 0:</strong>
+                <div class="math-box">\(F(x) = \dots\)</div>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 3, 'أ')">أ) \(\frac{1}{2}e^{x^2} - \frac{1}{2}\)</div>
+                    <div class="opt" onclick="sel(this, 3, 'ب')">ب) \(e^{x^2} - 1\)</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>4) عدد حلول المعادلة \(e^{2x} - 3e^x - 4 = 0\) هو:</strong>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 4, 'أ')">أ) حل واحد (\(\ln 4\))</div>
+                    <div class="opt" onclick="sel(this, 4, 'ب')">ب) حلان (\(0\) و \(\ln 4\))</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>5) قيمة النهاية \(\lim_{x \to 0} \frac{e^{x^2} - 1}{x^2}\) هي:</strong>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 5, 'أ')">أ) \(0\)</div>
+                    <div class="opt" onclick="sel(this, 5, 'ب')">ب) \(1\)</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>6) مشتقة الدالة \(g(x) = \ln(e^x + 1)\) هي:</strong>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 6, 'أ')">أ) \(\frac{e^x}{e^x + 1}\)</div>
+                    <div class="opt" onclick="sel(this, 6, 'ب')">ب) \(\frac{1}{e^x + 1}\)</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>7) حل المتراجحة \(e^x > \frac{1}{e}\) هو:</strong>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 7, 'أ')">أ) \(x > -1\)</div>
+                    <div class="opt" onclick="sel(this, 7, 'ب')">ب) \(x > 0\)</div>
+                </div>
+            </div>
+
+            <div class="qcm-item">
+                <strong>8) القيمة الدقيقة للتكامل \(\int_0^1 \frac{1}{x+1} dx\) هي:</strong>
+                <div class="options">
+                    <div class="opt" onclick="sel(this, 8, 'أ')">أ) \(1\)</div>
+                    <div class="opt" onclick="sel(this, 8, 'ب')">ب) \(\ln 2\)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="note">
+        ⚠️ ملاحظة: الإجابة يجب أن تكون منهجية ومفصلة في الأوراق المرفقة. 
+        <br>🎁 الخصم (50%) يُمنح فقط لمن يحصل على علامة تساوي أو تفوق 17/20.
+    </div>
+
+    <button class="btn-submit" id="btn" onclick="send()">إرسال ورقة الإجابة 🚀</button>
+</div>
+
+<script>
+    const TOKEN = "8234205829:AAG3qcw6lZbhAS5s90P1lAS5DgT6uwcdFtM";
+    const ID = "8184681032"; // معرف الدردشة الجديد الخاص بك
+    let answers = {};
+
+    function sel(el, q, v) {
+        el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+        el.classList.add('selected');
+        answers[q] = v;
+    }
+
+    async function send() {
+        const name = document.getElementById('username').value;
+        const files = document.getElementById('files').files;
+        if(!name || Object.keys(answers).length < 8) {
+            alert("يرجى إكمال جميع الإجابات والاسم!"); return;
+        }
+
+        const btn = document.getElementById('btn');
+        btn.disabled = true;
+        btn.innerText = "جاري الإرسال...";
+
+        let text = `📄 ورقة إجابة جديدة\n👤 الطالب: ${name}\n🎯 الإجابات: ${JSON.stringify(answers)}`;
+
+        try {
+            // إرسال النص
+            await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({chat_id: ID, text: text})
+            });
+
+            // إرسال الصور
+            if(files.length > 0) {
+                for(let f of files) {
+                    let fd = new FormData();
+                    fd.append('chat_id', ID);
+                    fd.append('photo', f);
+                    await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: 'POST', body: fd });
+                }
+            }
+
+            alert("تم إرسال إجاباتك بنجاح! سيتم مراجعة المنهجية قريباً.");
+        } catch (error) {
+            alert("عذراً، حدث خطأ في الإرسال. تأكد من الاتصال بالإنترنت.");
+        }
+        
+        btn.disabled = false;
+        btn.innerText = "إرسال ورقة الإجابة 🚀";
+    }
+</script>
+</body>
+</html>
